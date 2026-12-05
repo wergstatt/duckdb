@@ -137,7 +137,7 @@ void TransactionContext::Commit() {
 			// throw fatal / internal exceptions directly
 			error.Throw();
 		}
-		throw TransactionException("Failed to commit: %s", error.RawMessage());
+		throw TransactionException(error.ExtraInfo(), "Failed to commit: %s", error.RawMessage());
 	}
 	for (auto &state : context.GetContext().GetRegisteredState().States()) {
 		state->TransactionCommit(*transaction, context);
